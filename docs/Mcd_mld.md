@@ -1,4 +1,4 @@
-Oui. Ton schéma correspond à un **modèle en étoile (Star Schema)**. Le **MSD (Modèle Conceptuel / Schéma Décisionnel)** est volontairement simple, tandis que le **MLD (Modèle Logique de Données)** reprend les clés primaires, étrangères et les attributs.
+ **modèle en étoile (Star Schema)**. Le **MSD (Modèle Conceptuel / Schéma Décisionnel)**  le **MLD (Modèle Logique de Données)** reprend les clés primaires, étrangères et les attributs.
 
 ---
 
@@ -147,7 +147,8 @@ flowchart LR
 
 ## Une petite amélioration
 
-Ton modèle est **conforme au brief**, mais il est légèrement simplifié. Si tu souhaites le rendre plus proche d'un entrepôt décisionnel utilisé en entreprise, tu peux ajouter deux dimensions géographiques :
+Le modèle est **conforme au brief**, 
+ajoutons deux dimensions géographiques :
 
 ```text
 dim_region
@@ -168,4 +169,5 @@ Ainsi :
 * `dim_departement` (Rhône, Ain, Loire…)
 * `dim_commune` (Lyon, Villeurbanne…)
 
-Le brief ne l'impose pas, mais c'est la modélisation que l'on retrouve le plus souvent dans les data warehouses professionnels. Tu peux la mentionner comme **évolution possible** dans `DECISIONS.md` tout en gardant le modèle conforme au contrat du PM.
+Le brief ne l'impose pas, mais c'est la modélisation que l'on retrouve le plus souvent dans les data warehouses professionnels. 
+ **évolution possible** dans `DECISIONS.md` tout en gardant le modèle conforme au contrat du PM.

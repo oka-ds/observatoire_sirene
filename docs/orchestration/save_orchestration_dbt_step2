@@ -1,0 +1,33 @@
+Parquet SIRENE
+        │
+        ▼
+sources.yml
+        │
+        ▼
+stg_periodes
+        │
+        ▼
+dim_commune
+        │
+        ▼
+dbt test
+        │
+        ▼
+dbt snapshot (SCD2)
+
+
+projet Observatoire SIRENE et pour présenter une architecture de Modern Data Stack.
+
+
+script sql de verification doublon 
+-- SELECT
+--     code_commune,
+--     COUNT(*) AS nb
+
+-- FROM observatoire_observatoire.dim_commune
+
+-- GROUP BY code_commune
+
+-- HAVING COUNT(*) > 1
+
+-- ORDER BY nb DESC;

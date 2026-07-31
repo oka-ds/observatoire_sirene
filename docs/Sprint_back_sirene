@@ -1,0 +1,169 @@
+Projet **Observatoire SIRENE** (PostgreSQL, DuckDB, historisation Python, début de dbt, Git, pipeline). 
+Le backlog doit donc être orienté vers un MVP cohérent qui mène progressivement à un pipeline industriel.
+
+Découpage en **3 sprints sur 5 jours**, avec priorités.
+
+# Product Backlog – Observatoire SIRENE (5 jours)
+
+## Sprint 1 – Initialisation et acquisition des données (Jour 1)
+
+### Priorité P1
+
+* Initialiser le dépôt Git et créer la stratégie de branches.
+* Mettre en place la gestion Agile (Backlog, Sprint Board, User Stories).
+* Comprendre le brief et définir les objectifs du MVP.
+* Créer l'architecture du projet Python (src, sql, config, tests, data, docs).
+* Configurer PostgreSQL et créer automatiquement la base de données.
+
+### Priorité P2
+
+* Télécharger les données SIRENE.
+* Créer un échantillon de données (Rhône – département 69 ou France entière selon le mode d'exécution).
+* Générer les fichiers Parquet de travail.
+* Vérifier la qualité de l'échantillon (volumétrie, types, valeurs nulles).
+
+### Livrables
+
+* Dépôt Git opérationnel.
+* Structure du projet.
+* Base PostgreSQL créée.
+* Échantillon Parquet validé.( par telechargement)
+
+---
+
+## Sprint 2 – Construction du Data Warehouse (Jours 2 et 3)
+
+### Priorité P1
+
+* Charger les tables brutes SIRENE. ( en base )
+* Charger les référentiels géographiques (communes, départements, régions).
+* Créer le schéma Observatoire.
+* Construire les dimensions :
+
+  * Dim_Date
+  * Dim_Commune
+  * Dim_Activite
+  * Dim_Tranche_Effectifs
+
+### Priorité P1
+
+* Construire la table de faits historisée SCD2.
+* Développer le pipeline DuckDB → PostgreSQL.
+* Contrôler l'intégrité référentielle.
+* Mettre en place les index.
+
+### Priorité P2
+
+* Mesurer les performances (temps d'exécution, mémoire).
+* Documenter le pipeline.
+
+### Livrables
+
+* Entrepôt de données complet.
+* Pipeline Python industrialisé.
+* Historisation SCD2 fonctionnelle.
+
+---
+
+## Sprint 3 – Modern Data Stack et industrialisation (Jours 4 et 5)
+
+### Priorité P1
+
+* Initialiser le projet dbt.
+* Déclarer les sources.
+* Construire les modèles de staging.
+* Construire les marts (dimensions).
+* Ajouter les tests dbt (unique, not_null, relationships).
+* Mettre en œuvre les snapshots SCD2.
+
+### Priorité P1
+
+* Produire la documentation dbt.
+* Générer le DAG dbt.
+* Réaliser les schémas Mermaid (architecture, orchestration, flux de données).
+
+### Priorité P2
+
+* Préparer la CI/CD GitHub.
+* Finaliser la documentation technique.
+* Préparer la démonstration du projet.
+
+### Livrables
+
+* Projet dbt fonctionnel.
+* Historisation SCD2 via dbt.
+* Documentation générée.
+* Pipeline complet prêt pour la soutenance.
+
+---
+
+# Définition
+
+* Code versionné sur Git.
+* Code documenté.
+* Pipeline entièrement exécutable.
+* Tests dbt au vert.
+* Contraintes d'intégrité respectées.
+* Historisation SCD2 validée.
+* Documentation technique et fonctionnelle disponible.
+* Schémas Mermaid générés.
+* Projet reproductible sur une nouvelle machine.
+
+Ce backlog Sirene **Data Engineering moderne** : Python (ETL), PostgreSQL (Data Warehouse), DuckDB (traitements), dbt (transformations et tests), Git (versioning) et Mermaid (documentation d'architecture), demontre une progression logique de la collecte jusqu'à l'industrialisation.
+
+
+Voici le backlog transformé en tableau, avec les priorités, les sprints et les jours de réalisation.
+
+# Backlog – Projet Observatoire SIRENE
+
+| Sprint       | Jour | Priorité | User Story / Tâche                                                 | Livrable                  |
+| ------------ | ---- | -------- | ------------------------------------------------------------------ | ------------------------- |
+| **Sprint 1** | J1   | 🔴 P1    | Initialiser le dépôt Git et créer les branches                     | Dépôt Git opérationnel    |
+| Sprint 1     | J1   | 🔴 P1    | Mettre en place la gestion Agile (Backlog, Sprint Board)           | Organisation du projet    |
+| Sprint 1     | J1   | 🔴 P1    | Comprendre le brief et définir le MVP                              | Cahier des objectifs      |
+| Sprint 1     | J1   | 🔴 P1    | Créer le squelette du projet (src, sql, config, tests, data, docs) | Architecture du projet    |
+| Sprint 1     | J1   | 🔴 P1    | Configurer PostgreSQL et créer automatiquement la base             | Base créée                |
+| Sprint 1     | J1   | 🟠 P2    | Télécharger les données SIRENE                                     | Données disponibles       |
+| Sprint 1     | J1   | 🟠 P2    | Créer un échantillon (Rhône 69 ou France) au format Parquet        | `periodes_sample.parquet` |
+| Sprint 1     | J1   | 🟠 P2    | Vérifier la qualité des données (types, doublons, valeurs nulles)  | Rapport qualité           |
+
+| **Sprint 2** | J2 | 🔴 P1 | Charger les données brutes SIRENE | Table brute alimentée |
+| Sprint 2 | J2 | 🔴 P1 | Charger les référentiels géographiques | Tables géographiques |
+| Sprint 2 | J2 | 🔴 P1 | Créer le schéma Observatoire | Schéma PostgreSQL |
+| Sprint 2 | J2 | 🔴 P1 | Construire la dimension Date | `dim_date` |
+| Sprint 2 | J2 | 🔴 P1 | Construire la dimension Commune | `dim_commune` |
+| Sprint 2 | J2 | 🔴 P1 | Construire la dimension Activité | `dim_activite` |
+| Sprint 2 | J2 | 🔴 P1 | Construire la dimension Tranche d'effectifs | `dim_tranche_effectifs` |
+| Sprint 2 | J3 | 🔴 P1 | Construire la table de faits SCD2 | `fait_etablissement_version` |
+| Sprint 2 | J3 | 🔴 P1 | Développer le pipeline DuckDB → PostgreSQL | Pipeline fonctionnel |
+| Sprint 2 | J3 | 🔴 P1 | Contrôler les clés étrangères et les index | Entrepôt validé |
+| Sprint 2 | J3 | 🟠 P2 | Mesurer les performances (temps, mémoire) | Rapport de performances |
+
+| **Sprint 3** | J4 | 🔴 P1 | Initialiser le projet dbt | Projet dbt |
+| Sprint 3 | J4 | 🔴 P1 | Déclarer les sources dbt | `sources.yml` |
+| Sprint 3 | J4 | 🔴 P1 | Construire les modèles de staging | `stg_periodes` |
+| Sprint 3 | J4 | 🔴 P1 | Construire les dimensions (marts) | `dim_commune` |
+| Sprint 3 | J4 | 🔴 P1 | Ajouter les tests dbt | Tests `unique`, `not_null`, `relationships` |
+| Sprint 3 | J5 | 🔴 P1 | Mettre en œuvre les snapshots SCD2 | Historisation dbt |
+| Sprint 3 | J5 | 🔴 P1 | Générer la documentation dbt | Documentation HTML |
+| Sprint 3 | J5 | 🟠 P2 | Réaliser les schémas Mermaid (architecture, orchestration, flux) | Diagrammes Mermaid |
+| Sprint 3 | J5 | 🟠 P2 | Préparer la CI/CD GitHub | Pipeline Git |
+| Sprint 3 | J5 | 🟠 P2 | Finaliser la documentation et préparer la démonstration | Soutenance prête |
+
+## Définition
+
+| Critère                   | État attendu            |
+| ------------------------- | ----------------------- |
+| Code versionné            | ✅ Git                   |
+| Base PostgreSQL           | ✅ Créée automatiquement |
+| Pipeline Python           | ✅ Fonctionnel           |
+| Entrepôt de données       | ✅ Alimenté              |
+| Historisation SCD2 Python | ✅ Validée               |
+| Historisation SCD2 dbt    | ✅ Validée               |
+| Tests dbt                 | ✅ Tous au vert          |
+| Documentation             | ✅ Générée               |
+| Schémas Mermaid           | ✅ Générés               |
+| Projet reproductible      | ✅ Oui                   |
+
+Compatible 
+
