@@ -9007,3 +9007,1483 @@ select * from (
 [0m17:07:03.696323 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E5B5BDB540>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E5B57CC9B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E5AD245130>]}
 [0m17:07:03.696674 [debug] [MainThread]: Flushing usage events
 [0m17:07:04.434999 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:47:14.084656 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021861810980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002185F110B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218640739D0>]}
+
+
+============================== 16:47:14.090234 | 01b099ff-a2ec-4604-9f1c-8c97d5eb675d ==============================
+[0m16:47:14.090234 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:47:14.091076 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt\\logs'}
+[0m16:47:14.838123 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002186401DE00>]}
+[0m16:47:14.903893 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002185F89EF10>]}
+[0m16:47:14.905041 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:47:15.195281 [debug] [MainThread]: checksum: 60d4e7c5581444e26d365e42f856ff9ef6ae34e9f453452ecad212ad268af85c, vars: {}, profile: observatoire_sirene, target: dev, version: 1.12.0
+[0m16:47:15.405421 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:47:15.405809 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:47:15.406058 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:47:15.415197 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218645E3350>]}
+[0m16:47:15.616219 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m16:47:15.626911 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m16:47:15.652535 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m16:47:15.664634 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218648FC6E0>]}
+[0m16:47:15.665098 [info ] [MainThread]: Found 2 models, 3 data tests, 1 snapshot, 2 seeds, 2 sources, 477 macros
+[0m16:47:15.665627 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000218649704B0>]}
+[0m16:47:15.667648 [info ] [MainThread]: 
+[0m16:47:15.668088 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:47:15.668571 [info ] [MainThread]: 
+[0m16:47:15.669151 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:47:15.672736 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene'
+[0m16:47:15.771841 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene"
+[0m16:47:15.772449 [debug] [ThreadPool]: On list_observatoire_sirene: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m16:47:15.772931 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:47:15.843929 [debug] [ThreadPool]: SQL status: SELECT 12 in 0.071 seconds
+[0m16:47:15.845287 [debug] [ThreadPool]: On list_observatoire_sirene: Close
+[0m16:47:15.847225 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire_observatoire'
+[0m16:47:15.852830 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire_observatoire"
+[0m16:47:15.853767 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire_observatoire'
+  
+[0m16:47:15.854211 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:47:15.853387 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire'
+[0m16:47:15.855559 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire"
+[0m16:47:15.855957 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire'
+  
+[0m16:47:15.856344 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:47:15.902831 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.049 seconds
+[0m16:47:15.904104 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: ROLLBACK
+[0m16:47:15.904718 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: Close
+[0m16:47:15.906548 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.050 seconds
+[0m16:47:15.907884 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: ROLLBACK
+[0m16:47:15.908410 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: Close
+[0m16:47:15.913907 [debug] [MainThread]: Using postgres connection "master"
+[0m16:47:15.914306 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:47:15.914685 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:47:15.959277 [debug] [MainThread]: SQL status: SELECT 1 in 0.045 seconds
+[0m16:47:15.960516 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021864B176C0>]}
+[0m16:47:15.960988 [debug] [MainThread]: On master: ROLLBACK
+[0m16:47:15.961457 [debug] [MainThread]: On master: COMMIT
+[0m16:47:15.961777 [debug] [MainThread]: Using postgres connection "master"
+[0m16:47:15.962078 [debug] [MainThread]: On master: COMMIT
+[0m16:47:15.962609 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:47:15.962934 [debug] [MainThread]: On master: Close
+[0m16:47:15.967461 [debug] [Thread-1 (]: Began running node model.mon_projet_dbt.stg_periodes
+[0m16:47:15.968094 [info ] [Thread-1 (]: 1 of 2 START sql view model observatoire_observatoire.stg_periodes ............. [RUN]
+[0m16:47:15.968808 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.mon_projet_dbt.stg_periodes'
+[0m16:47:15.969227 [debug] [Thread-1 (]: Began compiling node model.mon_projet_dbt.stg_periodes
+[0m16:47:15.976330 [debug] [Thread-1 (]: Writing injected SQL for node "model.mon_projet_dbt.stg_periodes"
+[0m16:47:15.977498 [debug] [Thread-1 (]: Began executing node model.mon_projet_dbt.stg_periodes
+[0m16:47:16.009962 [debug] [Thread-1 (]: Writing runtime sql for node "model.mon_projet_dbt.stg_periodes"
+[0m16:47:16.011723 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:47:16.012166 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+
+  create view "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_tmp"
+    
+    
+  as (
+    WITH source AS (
+
+    SELECT *
+
+    FROM "observatoire_sirene"."public"."sirene_etablissement"
+
+),
+
+
+clean AS (
+
+    SELECT
+
+        CAST("siret" AS VARCHAR(14)) AS siret,
+
+
+        CASE
+            WHEN LENGTH(CAST("dateDebut" AS VARCHAR)) = 8
+            THEN TO_DATE(
+                CAST("dateDebut" AS VARCHAR),
+                'YYYYMMDD'
+            )
+            ELSE NULL
+        END AS date_debut,
+
+
+        CASE
+            WHEN LENGTH(CAST("dateFin" AS VARCHAR)) = 8
+            THEN TO_DATE(
+                CAST("dateFin" AS VARCHAR),
+                'YYYYMMDD'
+            )
+            ELSE NULL
+        END AS date_fin,
+
+
+        CASE
+            WHEN "etatAdministratifEtablissement" = 'A'
+                THEN 'A'
+
+            WHEN "etatAdministratifEtablissement" = 'F'
+                THEN 'F'
+
+            ELSE 'A'
+
+        END AS etat,
+
+
+        COALESCE(
+            CAST("activitePrincipaleEtablissement" AS VARCHAR),
+            '00000'
+        ) AS code_ape,
+
+
+        COALESCE(
+            CAST("nomenclatureActivitePrincipaleEtablissement" AS VARCHAR),
+            'INCONNU'
+        ) AS nomenclature_ape,
+
+
+        COALESCE(
+            CAST("codeCommuneEtablissement" AS VARCHAR(5)),
+            '99999'
+        ) AS code_commune,
+
+
+        COALESCE(
+            UPPER("libelleCommuneEtablissement"),
+            'INCONNU'
+        ) AS libelle_commune,
+
+
+        COALESCE(
+            CAST("trancheEffectifsEtablissement" AS VARCHAR),
+            '99'
+        ) AS code_tranche
+
+
+    FROM source
+
+
+    WHERE "dateDebut" IS NOT NULL
+
+)
+
+
+SELECT *
+
+FROM clean
+  );
+[0m16:47:16.012575 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:47:16.059219 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.047 seconds
+[0m16:47:16.064304 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:47:16.064683 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."stg_periodes" rename to "stg_periodes__dbt_backup"
+[0m16:47:16.065583 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:47:16.067976 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:47:16.068379 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_tmp" rename to "stg_periodes"
+[0m16:47:16.069281 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:47:16.086245 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: COMMIT
+[0m16:47:16.086642 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:47:16.086976 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: COMMIT
+[0m16:47:16.087956 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m16:47:16.092902 [debug] [Thread-1 (]: Applying DROP to: "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_backup"
+[0m16:47:16.097891 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:47:16.098263 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+drop view if exists "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_backup" cascade
+[0m16:47:16.100947 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.002 seconds
+[0m16:47:16.103168 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: Close
+[0m16:47:16.105041 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021864B8DD90>]}
+[0m16:47:16.105835 [info ] [Thread-1 (]: 1 of 2 OK created sql view model observatoire_observatoire.stg_periodes ........ [[32mCREATE VIEW[0m in 0.14s]
+[0m16:47:16.106895 [debug] [Thread-1 (]: Finished running node model.mon_projet_dbt.stg_periodes
+[0m16:47:16.107748 [debug] [Thread-2 (]: Began running node model.mon_projet_dbt.dim_commune
+[0m16:47:16.108307 [info ] [Thread-2 (]: 2 of 2 START sql table model observatoire_observatoire.dim_commune ............. [RUN]
+[0m16:47:16.109205 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.mon_projet_dbt.dim_commune'
+[0m16:47:16.109558 [debug] [Thread-2 (]: Began compiling node model.mon_projet_dbt.dim_commune
+[0m16:47:16.111588 [debug] [Thread-2 (]: Writing injected SQL for node "model.mon_projet_dbt.dim_commune"
+[0m16:47:16.112421 [debug] [Thread-2 (]: Began executing node model.mon_projet_dbt.dim_commune
+[0m16:47:16.132594 [debug] [Thread-2 (]: Writing runtime sql for node "model.mon_projet_dbt.dim_commune"
+[0m16:47:16.134445 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:47:16.134853 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+
+  
+    
+
+  create  table "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+
+WITH communes AS (
+
+    SELECT
+
+        code_commune,
+
+        libelle_commune,
+
+        ROW_NUMBER() OVER (
+
+            PARTITION BY code_commune
+
+            ORDER BY libelle_commune
+
+        ) AS rn
+
+
+    FROM "observatoire_sirene"."observatoire_observatoire"."stg_periodes"
+
+
+    WHERE code_commune IS NOT NULL
+
+)
+
+
+SELECT
+
+    code_commune,
+
+    libelle_commune
+
+
+FROM communes
+
+
+WHERE rn = 1
+  );
+  
+[0m16:47:16.135222 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:47:18.405298 [debug] [Thread-2 (]: SQL status: SELECT 302 in 2.270 seconds
+[0m16:47:18.410942 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:47:18.411325 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."dim_commune" rename to "dim_commune__dbt_backup"
+[0m16:47:18.412055 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m16:47:18.413909 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:47:18.414242 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_tmp" rename to "dim_commune"
+[0m16:47:18.414985 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m16:47:18.416468 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: COMMIT
+[0m16:47:18.416877 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:47:18.417190 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: COMMIT
+[0m16:47:18.418034 [debug] [Thread-2 (]: SQL status: COMMIT in 0.001 seconds
+[0m16:47:18.419451 [debug] [Thread-2 (]: Applying DROP to: "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_backup"
+[0m16:47:18.422058 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:47:18.422395 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+drop table if exists "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_backup" cascade
+[0m16:47:18.425590 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m16:47:18.426851 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: Close
+[0m16:47:18.427435 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '01b099ff-a2ec-4604-9f1c-8c97d5eb675d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021865164310>]}
+[0m16:47:18.428070 [info ] [Thread-2 (]: 2 of 2 OK created sql table model observatoire_observatoire.dim_commune ........ [[32mSELECT 302[0m in 2.32s]
+[0m16:47:18.428773 [debug] [Thread-2 (]: Finished running node model.mon_projet_dbt.dim_commune
+[0m16:47:18.430807 [debug] [MainThread]: On master: COMMIT
+[0m16:47:18.431231 [debug] [MainThread]: Using postgres connection "master"
+[0m16:47:18.431630 [debug] [MainThread]: On master: COMMIT
+[0m16:47:18.432013 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:47:18.473061 [debug] [MainThread]: SQL status: COMMIT in 0.041 seconds
+[0m16:47:18.473449 [debug] [MainThread]: On master: Close
+[0m16:47:18.473904 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:47:18.474172 [debug] [MainThread]: Connection 'list_observatoire_sirene' was properly closed.
+[0m16:47:18.474489 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire_observatoire' was properly closed.
+[0m16:47:18.474853 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire' was properly closed.
+[0m16:47:18.475101 [debug] [MainThread]: Connection 'model.mon_projet_dbt.stg_periodes' was properly closed.
+[0m16:47:18.475347 [debug] [MainThread]: Connection 'model.mon_projet_dbt.dim_commune' was properly closed.
+[0m16:47:18.475722 [info ] [MainThread]: 
+[0m16:47:18.476183 [info ] [MainThread]: Finished running 1 table model, 1 view model in 0 hours 0 minutes and 2.81 seconds (2.81s).
+[0m16:47:18.477179 [debug] [MainThread]: Command end result
+[0m16:47:18.508466 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m16:47:18.511646 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m16:47:18.514629 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m16:47:18.521758 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\run_results.json
+[0m16:47:18.522079 [info ] [MainThread]: 
+[0m16:47:18.522524 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:47:18.522896 [info ] [MainThread]: 
+[0m16:47:18.523312 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m16:47:18.524267 [debug] [MainThread]: Command `dbt run` succeeded at 16:47:18.524148 after 4.63 seconds
+[0m16:47:18.524609 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002186436DD10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021864C69B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002185F229B50>]}
+[0m16:47:18.524965 [debug] [MainThread]: Flushing usage events
+[0m16:47:19.195409 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:54:10.554084 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A35A0980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A0EB0B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A5E039D0>]}
+
+
+============================== 16:54:10.557528 | bd84132d-a9d5-4922-998f-44eff61e10a5 ==============================
+[0m16:54:10.557528 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:54:10.558098 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt', 'invocation_command': 'dbt run', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt\\logs'}
+[0m16:54:10.733882 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A5DADE00>]}
+[0m16:54:10.799099 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A162EF10>]}
+[0m16:54:10.800124 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:54:11.039200 [debug] [MainThread]: checksum: 60d4e7c5581444e26d365e42f856ff9ef6ae34e9f453452ecad212ad268af85c, vars: {}, profile: observatoire_sirene, target: dev, version: 1.12.0
+[0m16:54:11.222270 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:54:11.222624 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:54:11.222875 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:54:11.231418 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A63C3350>]}
+[0m16:54:11.438524 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m16:54:11.441777 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m16:54:11.459765 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m16:54:11.468712 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A66DC6E0>]}
+[0m16:54:11.469152 [info ] [MainThread]: Found 2 models, 3 data tests, 1 snapshot, 2 seeds, 2 sources, 477 macros
+[0m16:54:11.469602 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A67504B0>]}
+[0m16:54:11.471907 [info ] [MainThread]: 
+[0m16:54:11.472469 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:54:11.472915 [info ] [MainThread]: 
+[0m16:54:11.473551 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:54:11.477286 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene'
+[0m16:54:11.540619 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene"
+[0m16:54:11.541017 [debug] [ThreadPool]: On list_observatoire_sirene: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m16:54:11.541310 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:54:11.593161 [debug] [ThreadPool]: SQL status: SELECT 12 in 0.052 seconds
+[0m16:54:11.594332 [debug] [ThreadPool]: On list_observatoire_sirene: Close
+[0m16:54:11.596131 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire'
+[0m16:54:11.601015 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire"
+[0m16:54:11.601519 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire'
+  
+[0m16:54:11.601859 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:54:11.602481 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire_observatoire'
+[0m16:54:11.603567 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire_observatoire"
+[0m16:54:11.603903 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire_observatoire'
+  
+[0m16:54:11.604300 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:54:11.654402 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.052 seconds
+[0m16:54:11.655650 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: ROLLBACK
+[0m16:54:11.656002 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.052 seconds
+[0m16:54:11.656961 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: ROLLBACK
+[0m16:54:11.657283 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: Close
+[0m16:54:11.657599 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: Close
+[0m16:54:11.663844 [debug] [MainThread]: Using postgres connection "master"
+[0m16:54:11.664258 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:54:11.664619 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:54:11.708856 [debug] [MainThread]: SQL status: SELECT 1 in 0.044 seconds
+[0m16:54:11.709954 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A68F7790>]}
+[0m16:54:11.710361 [debug] [MainThread]: On master: ROLLBACK
+[0m16:54:11.710806 [debug] [MainThread]: On master: COMMIT
+[0m16:54:11.711100 [debug] [MainThread]: Using postgres connection "master"
+[0m16:54:11.711370 [debug] [MainThread]: On master: COMMIT
+[0m16:54:11.711860 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:54:11.712159 [debug] [MainThread]: On master: Close
+[0m16:54:11.715413 [debug] [Thread-1 (]: Began running node model.mon_projet_dbt.stg_periodes
+[0m16:54:11.715934 [info ] [Thread-1 (]: 1 of 2 START sql view model observatoire_observatoire.stg_periodes ............. [RUN]
+[0m16:54:11.716792 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.mon_projet_dbt.stg_periodes'
+[0m16:54:11.717169 [debug] [Thread-1 (]: Began compiling node model.mon_projet_dbt.stg_periodes
+[0m16:54:11.723425 [debug] [Thread-1 (]: Writing injected SQL for node "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.724262 [debug] [Thread-1 (]: Began executing node model.mon_projet_dbt.stg_periodes
+[0m16:54:11.755727 [debug] [Thread-1 (]: Writing runtime sql for node "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.756774 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.757202 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+
+  create view "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_tmp"
+    
+    
+  as (
+    WITH source AS (
+
+    SELECT *
+
+    FROM "observatoire_sirene"."public"."sirene_etablissement"
+
+),
+
+
+clean AS (
+
+    SELECT
+
+        CAST("siret" AS VARCHAR(14)) AS siret,
+
+
+        CASE
+            WHEN LENGTH(CAST("dateDebut" AS VARCHAR)) = 8
+            THEN TO_DATE(
+                CAST("dateDebut" AS VARCHAR),
+                'YYYYMMDD'
+            )
+            ELSE NULL
+        END AS date_debut,
+
+
+        CASE
+            WHEN LENGTH(CAST("dateFin" AS VARCHAR)) = 8
+            THEN TO_DATE(
+                CAST("dateFin" AS VARCHAR),
+                'YYYYMMDD'
+            )
+            ELSE NULL
+        END AS date_fin,
+
+
+        CASE
+            WHEN "etatAdministratifEtablissement" = 'A'
+                THEN 'A'
+
+            WHEN "etatAdministratifEtablissement" = 'F'
+                THEN 'F'
+
+            ELSE 'A'
+
+        END AS etat,
+
+
+        COALESCE(
+            CAST("activitePrincipaleEtablissement" AS VARCHAR),
+            '00000'
+        ) AS code_ape,
+
+
+        COALESCE(
+            CAST("nomenclatureActivitePrincipaleEtablissement" AS VARCHAR),
+            'INCONNU'
+        ) AS nomenclature_ape,
+
+
+        COALESCE(
+            CAST("codeCommuneEtablissement" AS VARCHAR(5)),
+            '99999'
+        ) AS code_commune,
+
+
+        COALESCE(
+            UPPER("libelleCommuneEtablissement"),
+            'INCONNU'
+        ) AS libelle_commune,
+
+
+        COALESCE(
+            CAST("trancheEffectifsEtablissement" AS VARCHAR),
+            '99'
+        ) AS code_tranche
+
+
+    FROM source
+
+
+    WHERE "dateDebut" IS NOT NULL
+
+)
+
+
+SELECT *
+
+FROM clean
+  );
+[0m16:54:11.757602 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:54:11.919049 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.161 seconds
+[0m16:54:11.924512 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.924924 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."stg_periodes" rename to "stg_periodes__dbt_backup"
+[0m16:54:11.925855 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m16:54:11.927853 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.928192 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_tmp" rename to "stg_periodes"
+[0m16:54:11.928902 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m16:54:11.945282 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: COMMIT
+[0m16:54:11.945644 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.945982 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: COMMIT
+[0m16:54:11.947117 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m16:54:11.952033 [debug] [Thread-1 (]: Applying DROP to: "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_backup"
+[0m16:54:11.956964 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m16:54:11.957307 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+drop view if exists "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_backup" cascade
+[0m16:54:11.961076 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.003 seconds
+[0m16:54:11.963166 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: Close
+[0m16:54:11.964875 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A6971D90>]}
+[0m16:54:11.965699 [info ] [Thread-1 (]: 1 of 2 OK created sql view model observatoire_observatoire.stg_periodes ........ [[32mCREATE VIEW[0m in 0.25s]
+[0m16:54:11.966674 [debug] [Thread-1 (]: Finished running node model.mon_projet_dbt.stg_periodes
+[0m16:54:11.967778 [debug] [Thread-2 (]: Began running node model.mon_projet_dbt.dim_commune
+[0m16:54:11.968254 [info ] [Thread-2 (]: 2 of 2 START sql table model observatoire_observatoire.dim_commune ............. [RUN]
+[0m16:54:11.969286 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.mon_projet_dbt.dim_commune'
+[0m16:54:11.969999 [debug] [Thread-2 (]: Began compiling node model.mon_projet_dbt.dim_commune
+[0m16:54:11.972685 [debug] [Thread-2 (]: Writing injected SQL for node "model.mon_projet_dbt.dim_commune"
+[0m16:54:11.973655 [debug] [Thread-2 (]: Began executing node model.mon_projet_dbt.dim_commune
+[0m16:54:11.992976 [debug] [Thread-2 (]: Writing runtime sql for node "model.mon_projet_dbt.dim_commune"
+[0m16:54:11.994105 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:54:11.994480 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+
+  
+    
+
+  create  table "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+
+WITH communes AS (
+
+    SELECT
+
+        code_commune,
+
+        libelle_commune,
+
+        ROW_NUMBER() OVER (
+
+            PARTITION BY code_commune
+
+            ORDER BY libelle_commune
+
+        ) AS rn
+
+
+    FROM "observatoire_sirene"."observatoire_observatoire"."stg_periodes"
+
+
+    WHERE code_commune IS NOT NULL
+
+)
+
+
+SELECT
+
+    code_commune,
+
+    libelle_commune
+
+
+FROM communes
+
+
+WHERE rn = 1
+  );
+  
+[0m16:54:11.994820 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:54:14.241763 [debug] [Thread-2 (]: SQL status: SELECT 302 in 2.247 seconds
+[0m16:54:14.247046 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:54:14.247408 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."dim_commune" rename to "dim_commune__dbt_backup"
+[0m16:54:14.248108 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m16:54:14.249816 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:54:14.250155 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_tmp" rename to "dim_commune"
+[0m16:54:14.250873 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m16:54:14.252643 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: COMMIT
+[0m16:54:14.252980 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:54:14.253290 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: COMMIT
+[0m16:54:14.257832 [debug] [Thread-2 (]: SQL status: COMMIT in 0.004 seconds
+[0m16:54:14.259215 [debug] [Thread-2 (]: Applying DROP to: "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_backup"
+[0m16:54:14.261832 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m16:54:14.262164 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+drop table if exists "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_backup" cascade
+[0m16:54:14.265124 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.003 seconds
+[0m16:54:14.266330 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: Close
+[0m16:54:14.266883 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'bd84132d-a9d5-4922-998f-44eff61e10a5', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A6F00310>]}
+[0m16:54:14.267640 [info ] [Thread-2 (]: 2 of 2 OK created sql table model observatoire_observatoire.dim_commune ........ [[32mSELECT 302[0m in 2.30s]
+[0m16:54:14.268434 [debug] [Thread-2 (]: Finished running node model.mon_projet_dbt.dim_commune
+[0m16:54:14.270592 [debug] [MainThread]: On master: COMMIT
+[0m16:54:14.270978 [debug] [MainThread]: Using postgres connection "master"
+[0m16:54:14.271258 [debug] [MainThread]: On master: COMMIT
+[0m16:54:14.271547 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:54:14.310440 [debug] [MainThread]: SQL status: COMMIT in 0.039 seconds
+[0m16:54:14.310848 [debug] [MainThread]: On master: Close
+[0m16:54:14.311336 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:54:14.311599 [debug] [MainThread]: Connection 'list_observatoire_sirene' was properly closed.
+[0m16:54:14.311950 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire' was properly closed.
+[0m16:54:14.312242 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire_observatoire' was properly closed.
+[0m16:54:14.312518 [debug] [MainThread]: Connection 'model.mon_projet_dbt.stg_periodes' was properly closed.
+[0m16:54:14.312754 [debug] [MainThread]: Connection 'model.mon_projet_dbt.dim_commune' was properly closed.
+[0m16:54:14.313151 [info ] [MainThread]: 
+[0m16:54:14.313749 [info ] [MainThread]: Finished running 1 table model, 1 view model in 0 hours 0 minutes and 2.84 seconds (2.84s).
+[0m16:54:14.314871 [debug] [MainThread]: Command end result
+[0m16:54:14.347590 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m16:54:14.350849 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m16:54:14.353844 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m16:54:14.361078 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\run_results.json
+[0m16:54:14.361402 [info ] [MainThread]: 
+[0m16:54:14.361939 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:54:14.362472 [info ] [MainThread]: 
+[0m16:54:14.362898 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m16:54:14.363760 [debug] [MainThread]: Command `dbt run` succeeded at 16:54:14.363657 after 3.95 seconds
+[0m16:54:14.364125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A614DD10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A6EBB6E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000291A6B2B9D0>]}
+[0m16:54:14.364464 [debug] [MainThread]: Flushing usage events
+[0m16:54:15.150039 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:55:08.639830 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019829700980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019826FF0B90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982BF639D0>]}
+
+
+============================== 16:55:08.643277 | 50bf09c6-abcb-4955-af92-53a657b9d821 ==============================
+[0m16:55:08.643277 [info ] [MainThread]: Running with dbt=1.12.0
+[0m16:55:08.643832 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt', 'invocation_command': 'dbt test', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt\\logs'}
+[0m16:55:08.820252 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '50bf09c6-abcb-4955-af92-53a657b9d821', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982BF0DE00>]}
+[0m16:55:08.886627 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '50bf09c6-abcb-4955-af92-53a657b9d821', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982777EF10>]}
+[0m16:55:08.887658 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m16:55:09.135164 [debug] [MainThread]: checksum: 60d4e7c5581444e26d365e42f856ff9ef6ae34e9f453452ecad212ad268af85c, vars: {}, profile: observatoire_sirene, target: dev, version: 1.12.0
+[0m16:55:09.325853 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:55:09.326221 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:55:09.326523 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:55:09.335744 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '50bf09c6-abcb-4955-af92-53a657b9d821', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982C597350>]}
+[0m16:55:09.557304 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m16:55:09.560301 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m16:55:09.577733 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m16:55:09.597187 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '50bf09c6-abcb-4955-af92-53a657b9d821', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982C8E66C0>]}
+[0m16:55:09.597618 [info ] [MainThread]: Found 2 models, 3 data tests, 1 snapshot, 2 seeds, 2 sources, 477 macros
+[0m16:55:09.598157 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '50bf09c6-abcb-4955-af92-53a657b9d821', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982CA00910>]}
+[0m16:55:09.600085 [info ] [MainThread]: 
+[0m16:55:09.600521 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m16:55:09.600989 [info ] [MainThread]: 
+[0m16:55:09.601600 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m16:55:09.605528 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire_observatoire'
+[0m16:55:09.616926 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire'
+[0m16:55:09.671351 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire_observatoire"
+[0m16:55:09.671749 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire_observatoire'
+  
+[0m16:55:09.672126 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:55:09.672634 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire"
+[0m16:55:09.672970 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire'
+  
+[0m16:55:09.673318 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:55:09.728138 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.056 seconds
+[0m16:55:09.729353 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: ROLLBACK
+[0m16:55:09.729698 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.056 seconds
+[0m16:55:09.730759 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: ROLLBACK
+[0m16:55:09.731073 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: Close
+[0m16:55:09.731548 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: Close
+[0m16:55:09.737935 [debug] [MainThread]: Using postgres connection "master"
+[0m16:55:09.738333 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m16:55:09.738681 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:55:09.780093 [debug] [MainThread]: SQL status: SELECT 1 in 0.041 seconds
+[0m16:55:09.781208 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '50bf09c6-abcb-4955-af92-53a657b9d821', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982CC31710>]}
+[0m16:55:09.781611 [debug] [MainThread]: On master: ROLLBACK
+[0m16:55:09.782081 [debug] [MainThread]: On master: COMMIT
+[0m16:55:09.782383 [debug] [MainThread]: Using postgres connection "master"
+[0m16:55:09.782658 [debug] [MainThread]: On master: COMMIT
+[0m16:55:09.783178 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m16:55:09.783473 [debug] [MainThread]: On master: Close
+[0m16:55:09.786878 [debug] [Thread-3 (]: Began running node test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8
+[0m16:55:09.787678 [debug] [Thread-1 (]: Began running node test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3
+[0m16:55:09.787282 [info ] [Thread-3 (]: 3 of 3 START test unique_dim_commune_code_commune .............................. [RUN]
+[0m16:55:09.788980 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8'
+[0m16:55:09.789333 [debug] [Thread-3 (]: Began compiling node test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8
+[0m16:55:09.788100 [debug] [Thread-2 (]: Began running node test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0
+[0m16:55:09.788441 [info ] [Thread-1 (]: 1 of 3 START test not_null_dim_commune_code_commune ............................ [RUN]
+[0m16:55:09.805777 [debug] [Thread-1 (]: Acquiring new postgres connection 'test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3'
+[0m16:55:09.804725 [debug] [Thread-3 (]: Writing injected SQL for node "test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8"
+[0m16:55:09.806126 [debug] [Thread-1 (]: Began compiling node test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3
+[0m16:55:09.816326 [debug] [Thread-1 (]: Writing injected SQL for node "test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3"
+[0m16:55:09.805250 [info ] [Thread-2 (]: 2 of 3 START test not_null_dim_commune_libelle_commune ......................... [RUN]
+[0m16:55:09.817023 [debug] [Thread-2 (]: Acquiring new postgres connection 'test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0'
+[0m16:55:09.817379 [debug] [Thread-2 (]: Began compiling node test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0
+[0m16:55:09.822688 [debug] [Thread-2 (]: Writing injected SQL for node "test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0"
+[0m16:55:09.823496 [debug] [Thread-1 (]: Began executing node test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3
+[0m16:55:09.839941 [debug] [Thread-1 (]: Writing runtime sql for node "test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3"
+[0m16:55:09.840550 [debug] [Thread-3 (]: Began executing node test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8
+[0m16:55:09.842282 [debug] [Thread-3 (]: Writing runtime sql for node "test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8"
+[0m16:55:09.842932 [debug] [Thread-2 (]: Began executing node test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0
+[0m16:55:09.844557 [debug] [Thread-2 (]: Writing runtime sql for node "test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0"
+[0m16:55:09.845266 [debug] [Thread-1 (]: Using postgres connection "test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3"
+[0m16:55:09.845637 [debug] [Thread-1 (]: On test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select code_commune
+from "observatoire_sirene"."observatoire_observatoire"."dim_commune"
+where code_commune is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:55:09.845983 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:55:09.846485 [debug] [Thread-3 (]: Using postgres connection "test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8"
+[0m16:55:09.846882 [debug] [Thread-3 (]: On test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    code_commune as unique_field,
+    count(*) as n_records
+
+from "observatoire_sirene"."observatoire_observatoire"."dim_commune"
+where code_commune is not null
+group by code_commune
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:55:09.847343 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m16:55:09.849935 [debug] [Thread-2 (]: Using postgres connection "test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0"
+[0m16:55:09.850367 [debug] [Thread-2 (]: On test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select libelle_commune
+from "observatoire_sirene"."observatoire_observatoire"."dim_commune"
+where libelle_commune is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m16:55:09.850713 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m16:55:09.900613 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.055 seconds
+[0m16:55:09.904728 [debug] [Thread-1 (]: On test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3: ROLLBACK
+[0m16:55:09.905157 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.058 seconds
+[0m16:55:09.906303 [debug] [Thread-3 (]: On test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8: ROLLBACK
+[0m16:55:09.906827 [debug] [Thread-1 (]: On test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3: Close
+[0m16:55:09.907196 [debug] [Thread-3 (]: On test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8: Close
+[0m16:55:09.907911 [info ] [Thread-1 (]: 1 of 3 PASS not_null_dim_commune_code_commune .................................. [[32mPASS[0m in 0.10s]
+[0m16:55:09.909465 [debug] [Thread-1 (]: Finished running node test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3
+[0m16:55:09.910083 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.059 seconds
+[0m16:55:09.912071 [debug] [Thread-2 (]: On test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0: ROLLBACK
+[0m16:55:09.908630 [info ] [Thread-3 (]: 3 of 3 PASS unique_dim_commune_code_commune .................................... [[32mPASS[0m in 0.12s]
+[0m16:55:09.913239 [debug] [Thread-3 (]: Finished running node test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8
+[0m16:55:09.913733 [debug] [Thread-2 (]: On test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0: Close
+[0m16:55:09.914503 [info ] [Thread-2 (]: 2 of 3 PASS not_null_dim_commune_libelle_commune ............................... [[32mPASS[0m in 0.10s]
+[0m16:55:09.915532 [debug] [Thread-2 (]: Finished running node test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0
+[0m16:55:09.917372 [debug] [MainThread]: On master: COMMIT
+[0m16:55:09.917685 [debug] [MainThread]: Using postgres connection "master"
+[0m16:55:09.917958 [debug] [MainThread]: On master: COMMIT
+[0m16:55:09.918221 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:55:09.957972 [debug] [MainThread]: SQL status: COMMIT in 0.040 seconds
+[0m16:55:09.958359 [debug] [MainThread]: On master: Close
+[0m16:55:09.958817 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:55:09.959095 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire_observatoire' was properly closed.
+[0m16:55:09.959409 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire' was properly closed.
+[0m16:55:09.959663 [debug] [MainThread]: Connection 'test.mon_projet_dbt.unique_dim_commune_code_commune.e0bc4555d8' was properly closed.
+[0m16:55:09.959912 [debug] [MainThread]: Connection 'test.mon_projet_dbt.not_null_dim_commune_code_commune.7184fefab3' was properly closed.
+[0m16:55:09.960173 [debug] [MainThread]: Connection 'test.mon_projet_dbt.not_null_dim_commune_libelle_commune.3720bf9ba0' was properly closed.
+[0m16:55:09.960481 [info ] [MainThread]: 
+[0m16:55:09.960983 [info ] [MainThread]: Finished running 3 data tests in 0 hours 0 minutes and 0.36 seconds (0.36s).
+[0m16:55:09.962273 [debug] [MainThread]: Command end result
+[0m16:55:09.995263 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m16:55:09.998513 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m16:55:10.001488 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m16:55:10.009347 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\run_results.json
+[0m16:55:10.009677 [info ] [MainThread]: 
+[0m16:55:10.010137 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:55:10.010568 [info ] [MainThread]: 
+[0m16:55:10.011014 [info ] [MainThread]: Done. PASS=3 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=3
+[0m16:55:10.011874 [debug] [MainThread]: Command `dbt test` succeeded at 16:55:10.011770 after 1.52 seconds
+[0m16:55:10.012231 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982D178650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982D1715A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001982D1717B0>]}
+[0m16:55:10.012592 [debug] [MainThread]: Flushing usage events
+[0m16:55:10.683395 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:34:20.483292 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277CDA10980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277CB30CCD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D02739D0>]}
+
+
+============================== 09:34:20.488644 | 45c9d07c-0dde-4c27-8e10-c8b0a830d287 ==============================
+[0m09:34:20.488644 [info ] [MainThread]: Running with dbt=1.12.0
+[0m09:34:20.489228 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\Utilisateur\\Documents\\courses\\observatoire_sirene\\mon_projet_dbt\\logs'}
+[0m09:34:22.539614 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D021DE00>]}
+[0m09:34:22.605897 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277CBA9EF10>]}
+[0m09:34:22.607121 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m09:34:22.904369 [debug] [MainThread]: checksum: 60d4e7c5581444e26d365e42f856ff9ef6ae34e9f453452ecad212ad268af85c, vars: {}, profile: observatoire_sirene, target: dev, version: 1.12.0
+[0m09:34:23.132867 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m09:34:23.133211 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m09:34:23.133459 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m09:34:23.142220 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0827350>]}
+[0m09:34:23.352997 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m09:34:23.360538 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m09:34:23.391835 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m09:34:23.406330 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0B3C6E0>]}
+[0m09:34:23.406768 [info ] [MainThread]: Found 2 models, 3 data tests, 1 snapshot, 2 seeds, 2 sources, 477 macros
+[0m09:34:23.407230 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0BB04B0>]}
+[0m09:34:23.409060 [info ] [MainThread]: 
+[0m09:34:23.409554 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m09:34:23.409936 [info ] [MainThread]: 
+[0m09:34:23.410585 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m09:34:23.414393 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene'
+[0m09:34:23.514530 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene"
+[0m09:34:23.514971 [debug] [ThreadPool]: On list_observatoire_sirene: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m09:34:23.515385 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:34:23.603546 [debug] [ThreadPool]: SQL status: SELECT 12 in 0.088 seconds
+[0m09:34:23.604748 [debug] [ThreadPool]: On list_observatoire_sirene: Close
+[0m09:34:23.606573 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire_observatoire'
+[0m09:34:23.611902 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire_observatoire"
+[0m09:34:23.612298 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire_observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire_observatoire'
+  
+[0m09:34:23.612743 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:34:23.613352 [debug] [ThreadPool]: Acquiring new postgres connection 'list_observatoire_sirene_observatoire'
+[0m09:34:23.614413 [debug] [ThreadPool]: Using postgres connection "list_observatoire_sirene_observatoire"
+[0m09:34:23.614744 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "list_observatoire_sirene_observatoire"} */
+select
+      'observatoire_sirene' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'observatoire'
+    union all
+    select
+      'observatoire_sirene' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'observatoire'
+    union all
+    select distinct
+     'observatoire_sirene' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'observatoire'
+  
+[0m09:34:23.615063 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m09:34:23.675688 [debug] [ThreadPool]: SQL status: SELECT 2 in 0.063 seconds
+[0m09:34:23.677134 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: ROLLBACK
+[0m09:34:23.676077 [debug] [ThreadPool]: SQL status: SELECT 8 in 0.061 seconds
+[0m09:34:23.678218 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: ROLLBACK
+[0m09:34:23.678548 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire_observatoire: Close
+[0m09:34:23.678851 [debug] [ThreadPool]: On list_observatoire_sirene_observatoire: Close
+[0m09:34:23.684786 [debug] [MainThread]: Using postgres connection "master"
+[0m09:34:23.685282 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m09:34:23.685645 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m09:34:23.734189 [debug] [MainThread]: SQL status: SELECT 1 in 0.048 seconds
+[0m09:34:23.735306 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0D53520>]}
+[0m09:34:23.735707 [debug] [MainThread]: On master: ROLLBACK
+[0m09:34:23.736156 [debug] [MainThread]: On master: COMMIT
+[0m09:34:23.736460 [debug] [MainThread]: Using postgres connection "master"
+[0m09:34:23.736737 [debug] [MainThread]: On master: COMMIT
+[0m09:34:23.737213 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m09:34:23.737511 [debug] [MainThread]: On master: Close
+[0m09:34:23.741615 [debug] [Thread-1 (]: Began running node model.mon_projet_dbt.stg_periodes
+[0m09:34:23.742177 [info ] [Thread-1 (]: 1 of 2 START sql view model observatoire_observatoire.stg_periodes ............. [RUN]
+[0m09:34:23.742943 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.mon_projet_dbt.stg_periodes'
+[0m09:34:23.743309 [debug] [Thread-1 (]: Began compiling node model.mon_projet_dbt.stg_periodes
+[0m09:34:23.749759 [debug] [Thread-1 (]: Writing injected SQL for node "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.750709 [debug] [Thread-1 (]: Began executing node model.mon_projet_dbt.stg_periodes
+[0m09:34:23.783499 [debug] [Thread-1 (]: Writing runtime sql for node "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.784744 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.785172 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+
+  create view "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_tmp"
+    
+    
+  as (
+    WITH source AS (
+
+    SELECT *
+
+    FROM "observatoire_sirene"."public"."sirene_etablissement"
+
+),
+
+
+clean AS (
+
+    SELECT
+
+        CAST("siret" AS VARCHAR(14)) AS siret,
+
+
+        CASE
+            WHEN LENGTH(CAST("dateDebut" AS VARCHAR)) = 8
+            THEN TO_DATE(
+                CAST("dateDebut" AS VARCHAR),
+                'YYYYMMDD'
+            )
+            ELSE NULL
+        END AS date_debut,
+
+
+        CASE
+            WHEN LENGTH(CAST("dateFin" AS VARCHAR)) = 8
+            THEN TO_DATE(
+                CAST("dateFin" AS VARCHAR),
+                'YYYYMMDD'
+            )
+            ELSE NULL
+        END AS date_fin,
+
+
+        CASE
+            WHEN "etatAdministratifEtablissement" = 'A'
+                THEN 'A'
+
+            WHEN "etatAdministratifEtablissement" = 'F'
+                THEN 'F'
+
+            ELSE 'A'
+
+        END AS etat,
+
+
+        COALESCE(
+            CAST("activitePrincipaleEtablissement" AS VARCHAR),
+            '00000'
+        ) AS code_ape,
+
+
+        COALESCE(
+            CAST("nomenclatureActivitePrincipaleEtablissement" AS VARCHAR),
+            'INCONNU'
+        ) AS nomenclature_ape,
+
+
+        COALESCE(
+            CAST("codeCommuneEtablissement" AS VARCHAR(5)),
+            '99999'
+        ) AS code_commune,
+
+
+        COALESCE(
+            UPPER("libelleCommuneEtablissement"),
+            'INCONNU'
+        ) AS libelle_commune,
+
+
+        COALESCE(
+            CAST("trancheEffectifsEtablissement" AS VARCHAR),
+            '99'
+        ) AS code_tranche
+
+
+    FROM source
+
+
+    WHERE "dateDebut" IS NOT NULL
+
+)
+
+
+SELECT *
+
+FROM clean
+  );
+[0m09:34:23.785583 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m09:34:23.837794 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.052 seconds
+[0m09:34:23.844789 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.845382 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."stg_periodes" rename to "stg_periodes__dbt_backup"
+[0m09:34:23.847593 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m09:34:23.849560 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.849915 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_tmp" rename to "stg_periodes"
+[0m09:34:23.850713 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m09:34:23.867538 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: COMMIT
+[0m09:34:23.867931 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.868256 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: COMMIT
+[0m09:34:23.869874 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m09:34:23.875305 [debug] [Thread-1 (]: Applying DROP to: "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_backup"
+[0m09:34:23.880462 [debug] [Thread-1 (]: Using postgres connection "model.mon_projet_dbt.stg_periodes"
+[0m09:34:23.880851 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.stg_periodes"} */
+drop view if exists "observatoire_sirene"."observatoire_observatoire"."stg_periodes__dbt_backup" cascade
+[0m09:34:23.886493 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.005 seconds
+[0m09:34:23.888838 [debug] [Thread-1 (]: On model.mon_projet_dbt.stg_periodes: Close
+[0m09:34:23.890789 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0DCDD90>]}
+[0m09:34:23.891421 [info ] [Thread-1 (]: 1 of 2 OK created sql view model observatoire_observatoire.stg_periodes ........ [[32mCREATE VIEW[0m in 0.15s]
+[0m09:34:23.892508 [debug] [Thread-1 (]: Finished running node model.mon_projet_dbt.stg_periodes
+[0m09:34:23.893523 [debug] [Thread-2 (]: Began running node model.mon_projet_dbt.dim_commune
+[0m09:34:23.894005 [info ] [Thread-2 (]: 2 of 2 START sql table model observatoire_observatoire.dim_commune ............. [RUN]
+[0m09:34:23.894730 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.mon_projet_dbt.dim_commune'
+[0m09:34:23.895094 [debug] [Thread-2 (]: Began compiling node model.mon_projet_dbt.dim_commune
+[0m09:34:23.897241 [debug] [Thread-2 (]: Writing injected SQL for node "model.mon_projet_dbt.dim_commune"
+[0m09:34:23.898220 [debug] [Thread-2 (]: Began executing node model.mon_projet_dbt.dim_commune
+[0m09:34:23.917825 [debug] [Thread-2 (]: Writing runtime sql for node "model.mon_projet_dbt.dim_commune"
+[0m09:34:23.919224 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m09:34:23.919629 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+
+  
+    
+
+  create  table "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_tmp"
+  
+  
+    as
+  
+  (
+    
+
+
+WITH communes AS (
+
+    SELECT
+
+        code_commune,
+
+        libelle_commune,
+
+        ROW_NUMBER() OVER (
+
+            PARTITION BY code_commune
+
+            ORDER BY libelle_commune
+
+        ) AS rn
+
+
+    FROM "observatoire_sirene"."observatoire_observatoire"."stg_periodes"
+
+
+    WHERE code_commune IS NOT NULL
+
+)
+
+
+SELECT
+
+    code_commune,
+
+    libelle_commune
+
+
+FROM communes
+
+
+WHERE rn = 1
+  );
+  
+[0m09:34:23.919993 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m09:34:26.380603 [debug] [Thread-2 (]: SQL status: SELECT 302 in 2.460 seconds
+[0m09:34:26.386367 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m09:34:26.386716 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."dim_commune" rename to "dim_commune__dbt_backup"
+[0m09:34:26.387396 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m09:34:26.389105 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m09:34:26.389433 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+alter table "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_tmp" rename to "dim_commune"
+[0m09:34:26.390172 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m09:34:26.391729 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: COMMIT
+[0m09:34:26.392056 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m09:34:26.392367 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: COMMIT
+[0m09:34:26.397401 [debug] [Thread-2 (]: SQL status: COMMIT in 0.005 seconds
+[0m09:34:26.398788 [debug] [Thread-2 (]: Applying DROP to: "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_backup"
+[0m09:34:26.401864 [debug] [Thread-2 (]: Using postgres connection "model.mon_projet_dbt.dim_commune"
+[0m09:34:26.402230 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: /* {"app": "dbt", "dbt_version": "1.12.0", "profile_name": "observatoire_sirene", "target_name": "dev", "node_id": "model.mon_projet_dbt.dim_commune"} */
+drop table if exists "observatoire_sirene"."observatoire_observatoire"."dim_commune__dbt_backup" cascade
+[0m09:34:26.407418 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.005 seconds
+[0m09:34:26.408768 [debug] [Thread-2 (]: On model.mon_projet_dbt.dim_commune: Close
+[0m09:34:26.409355 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '45c9d07c-0dde-4c27-8e10-c8b0a830d287', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D1368310>]}
+[0m09:34:26.410070 [info ] [Thread-2 (]: 2 of 2 OK created sql table model observatoire_observatoire.dim_commune ........ [[32mSELECT 302[0m in 2.51s]
+[0m09:34:26.411055 [debug] [Thread-2 (]: Finished running node model.mon_projet_dbt.dim_commune
+[0m09:34:26.413338 [debug] [MainThread]: On master: COMMIT
+[0m09:34:26.413725 [debug] [MainThread]: Using postgres connection "master"
+[0m09:34:26.414060 [debug] [MainThread]: On master: COMMIT
+[0m09:34:26.414375 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m09:34:26.576065 [debug] [MainThread]: SQL status: COMMIT in 0.162 seconds
+[0m09:34:26.576493 [debug] [MainThread]: On master: Close
+[0m09:34:26.576946 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m09:34:26.577258 [debug] [MainThread]: Connection 'list_observatoire_sirene' was properly closed.
+[0m09:34:26.577619 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire_observatoire' was properly closed.
+[0m09:34:26.577898 [debug] [MainThread]: Connection 'list_observatoire_sirene_observatoire' was properly closed.
+[0m09:34:26.578189 [debug] [MainThread]: Connection 'model.mon_projet_dbt.stg_periodes' was properly closed.
+[0m09:34:26.578433 [debug] [MainThread]: Connection 'model.mon_projet_dbt.dim_commune' was properly closed.
+[0m09:34:26.578838 [info ] [MainThread]: 
+[0m09:34:26.579331 [info ] [MainThread]: Finished running 1 table model, 1 view model in 0 hours 0 minutes and 3.17 seconds (3.17s).
+[0m09:34:26.580507 [debug] [MainThread]: Command end result
+[0m09:34:26.612499 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\manifest.json
+[0m09:34:26.615443 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\semantic_manifest.json
+[0m09:34:26.618347 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\osi_document.json
+[0m09:34:26.625411 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\Utilisateur\Documents\courses\observatoire_sirene\mon_projet_dbt\target\run_results.json
+[0m09:34:26.625734 [info ] [MainThread]: 
+[0m09:34:26.626249 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m09:34:26.626661 [info ] [MainThread]: 
+[0m09:34:26.627044 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m09:34:26.627905 [debug] [MainThread]: Command `dbt run` succeeded at 09:34:26.627805 after 6.30 seconds
+[0m09:34:26.628243 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D05ADD10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0EADB50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000277D0F8B9D0>]}
+[0m09:34:26.628593 [debug] [MainThread]: Flushing usage events
+[0m09:34:28.145737 [debug] [MainThread]: An error was encountered while trying to flush usage events

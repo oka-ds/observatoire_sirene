@@ -188,6 +188,10 @@ ON fait_etablissement_version(code_ape);
 CREATE INDEX idx_fait_tranche
 ON fait_etablissement_version(code_tranche);
 
+CREATE UNIQUE INDEX uq_fait_etablissement_current
+ON fait_etablissement_version (siret)
+WHERE is_current = TRUE;
+
 
 -- ============================================================
 -- VUES UTILES
