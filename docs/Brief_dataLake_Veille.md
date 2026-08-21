@@ -2,6 +2,7 @@
 
 ## Partie 1 : prise de recul sur les outils du projet
 
+Voici un tableau recapitulatif des outils utilisés dans notre projet Observatoire Sirene
 
 | Technologie    | Rôle, avantages et limites                                                                                                                                                                                                                           |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -76,7 +77,7 @@ Pour notre projet Observatoire sirene voici un tableau qui resume l'utilisation 
 | Docker / conteneurs               |     ⭐⭐⭐⭐⭐ |     ⭐⭐⭐⭐⭐ |    ⭐⭐⭐⭐⭐ |        ⭐⭐⭐⭐⭐ |
 | Big Data / Spark                  |       ⭐⭐⭐ |      ⭐⭐⭐⭐ |    ⭐⭐⭐⭐⭐ |        ⭐⭐⭐⭐⭐ |
 | Évolutivité                       |      ⭐⭐⭐⭐ |      ⭐⭐⭐⭐ |    ⭐⭐⭐⭐⭐ |        ⭐⭐⭐⭐⭐ |
-| Pertinence pour ton SIRENE actuel | **⭐⭐⭐⭐⭐** | **⭐⭐⭐⭐⭐** | **⭐⭐⭐⭐** |     **⭐⭐⭐⭐** |
+| Pertinence pour SIRENE            | **⭐⭐⭐⭐⭐** | **⭐⭐⭐⭐⭐** | **⭐⭐⭐⭐** |     **⭐⭐⭐⭐** |
 
 ## Comparaison profil hébergeur :
 
@@ -91,9 +92,10 @@ Pour notre projet Observatoire sirene voici un tableau qui resume l'utilisation 
 | **Google Cloud 🇺🇸** | 🟢 Développement | Compute Engine **2 vCPU / 8 Go RAM**, une seule VM                                                          |                     **≈ 35–50 € / mois** | Environ **99,9 %** selon configuration/service ; une VM isolée n'est pas équivalente à une architecture HA ([Google Cloud Documentation][5]) |
 | **Google Cloud 🇺🇸** | 🔴 Production    | **2 × VM** réparties sur plusieurs zones + Load Balancer + stockage redondant                               |                    **≈ 80–130 € / mois** | **99,9 % ou davantage** selon le service et la configuration multi-zone ([Google Cloud Documentation][5])                                    |
 
-Lien pour obtenir les SLA
+**Lien pour obtenir les SLA**
 
-[1]: https://us.ovhcloud.com/legal/sla/vps/?utm_source=chatgpt.com "VPS Service Level Agreement"
+**[1]: https://us.ovhcloud.com/legal/sla/vps/?utm_source=chatgpt.com "VPS Service Level Agreement"**
+![alt text](image.png)
 [2]: https://us.ovhcloud.com/legal/sla/public-cloud/?utm_source=chatgpt.com "Public Cloud Service Level Agreement"
 [3]: https://www.scaleway.com/en/bare-metal/?utm_source=chatgpt.com "High-availability Bare Metal servers"
 [4]: https://aws.amazon.com/compute/sla/?utm_source=chatgpt.com "Amazon Compute Service Level Agreement"
@@ -145,9 +147,139 @@ Le passage du développement à la production représente donc un surcoût de l'
 À noter : len traitement France entière ayant déjà fonctionné sur une seule machine, ne justifierait pas une grosse infrastructure par la puissance de calcul. 
 Dans notre cas, le principal argument du coût de production est la disponibilité, la sauvegarde et la reproductibilité, pas besoin de Spark ou d'un cluster important.
 
+## Source 
+
+1. Sources officielles des technologies
+Parquet, DuckDB, PostgreSQL, dbt, Spark, Docker, MongoDB.
+
+2. Sources officielles des hébergeurs
+OVHcloud, Scaleway, AWS, Google Cloud pour les prix, SLA et caractéristiques techniques.
+
+| Source                                        | Sujet utilisé dans le rapport                                                                                                                                                                      |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Apache Parquet – Documentation officielle** | Format colonne, compression, stockage analytique et comparaison avec CSV. [Apache Parquet – Documentation](https://parquet.apache.org/docs/?utm_source=chatgpt.com)                                |
+| **DuckDB – File Formats / Parquet**           | Lecture directe de Parquet, *filter pushdown*, *projection pushdown*, partitionnement et performances. ([DuckDB][1])                                                                               |
+| **DuckDB – Memory Management**                | Streaming, traitement *out-of-memory* et *spill-to-disk*, particulièrement pertinent pour ton traitement SIRENE France entière. ([DuckDB][2])                                                      |
+| **Apache Spark – Documentation officielle**   | Présentation du moteur distribué et comparaison avec DuckDB pour les traitements nécessitant plusieurs machines. [Apache Spark](https://spark.apache.org/docs/latest/?utm_source=chatgpt.com)      |
+| **PostgreSQL – Documentation officielle**     | Base relationnelle, SQL, fonctions de fenêtre et fonctions `LAG()` / `LEAD()` utilisées dans ton SCD2. [PostgreSQL Documentation](https://www.postgresql.org/docs/current/?utm_source=chatgpt.com) |
+| **dbt – Documentation officielle**            | Modèles, sources, tests, snapshots, documentation et industrialisation des transformations SQL. [dbt Documentation](https://docs.getdbt.com/?utm_source=chatgpt.com)                               |
+| **MongoDB – Documentation officielle**        | Base orientée documents et comparaison avec un SGBD relationnel comme PostgreSQL. [MongoDB Documentation](https://www.mongodb.com/docs/?utm_source=chatgpt.com)                                    |
+| **Docker – Documentation officielle**         | Conteneurisation, reproductibilité des environnements et déploiement. [Docker Documentation](https://docs.docker.com/?utm_source=chatgpt.com)                                                      |
+| **Amazon S3 – Documentation AWS**             | Stockage objet, buckets, Data Lake et stockage de fichiers analytiques. [Amazon S3 Documentation](https://docs.aws.amazon.com/s3/?utm_source=chatgpt.com)                                          |
+
+[1]: https://duckdb.org/docs/current/guides/performance/file_formats?utm_source=chatgpt.com "File Formats – DuckDB"
+[2]: https://duckdb.org/2024/07/09/memory-management?utm_source=chatgpt.com "Memory Management in DuckDB – DuckDB"
+
+
+3. Sources institutionnelles
+INSEE / SIRENE pour les données et la documentation du répertoire SIRENE.
+
+4. Sources Engineering des entreprises
+À utiliser pour les retours d'expérience et architectures à grande échelle : Uber Engineering, Netflix TechBlog, Airbnb Engineering, Databricks Engineering, Spotify Engineering, etc. Elles sont particulièrement intéressantes pour illustrer quand une architecture locale DuckDB/PostgreSQL atteint ses limites et pourquoi une architecture distribuée devient pertinente.
+
+| Hébergeur        | Source                                                                                                              | Utilisation                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **OVHcloud**     | [OVHcloud Public Cloud – Tarifs](https://www.ovhcloud.com/en/public-cloud/prices/?utm_source=chatgpt.com)           | Estimation du coût des infrastructures Cloud                         |
+| **OVHcloud**     | [OVHcloud – SLA Public Cloud](https://us.ovhcloud.com/legal/sla/public-cloud/?utm_source=chatgpt.com)               | SLA et disponibilité des services                                    |
+| **Scaleway**     | [Scaleway – Tarifs Virtual Instances](https://www.scaleway.com/fr/tarifs/virtual-instances/?utm_source=chatgpt.com) | Prix des instances DEV et General Purpose                            |
+| **Scaleway**     | [Scaleway – SLA Instances](https://www.scaleway.com/fr/virtual-instances/sla/?utm_source=chatgpt.com)               | SLA et disponibilité des différentes familles d'instances            |
+| **AWS**          | [AWS EC2 – Tarification](https://aws.amazon.com/ec2/pricing/?utm_source=chatgpt.com)                                | Prix des machines virtuelles et modèles de facturation               |
+| **AWS**          | [AWS Compute SLA](https://aws.amazon.com/compute/sla/?utm_source=chatgpt.com)                                       | SLA EC2 et différence entre instance unique et architecture multi-AZ |
+| **Google Cloud** | [Google Cloud – Tarification](https://cloud.google.com/pricing?utm_source=chatgpt.com)                              | Estimation des coûts Cloud                                           |
+| **Google Cloud** | [Google Compute Engine](https://cloud.google.com/compute?utm_source=chatgpt.com)                                    | Caractéristiques des machines virtuelles                             |
+| **Google Cloud** | [Google Cloud – SLA Compute Engine](https://cloud.google.com/compute/sla?utm_source=chatgpt.com)                    | Disponibilité et SLA des infrastructures                             |
+
 
 ## Conclusion
 L'expérience réalisée sur le périmètre SIRENE montre que il ne suffit pas de passer à une architecture distribuée immédiatement, mais d'abord optimiser le stockage ( Parquet ), les transformations pour une reproductibilité envisagée. L'utilisation de Parquet et DuckDB permet de réduire les coûts d''I/O' et de mémoire. Le S3( allocataire du bucket AWS )Docker, dbt, etc permettraient d'industrialiser le pipeline et de l'exécuter de manière dans le temps et l'espace sur plusieurs environnements. Spark ne deviendrait pertinent qu'en cas d'augmentation significative des volumes ou de besoin réel de calcul conséquent.
 
+NB : Dans La documentation DuckDB explique que DuckDB peut exploiter plusieurs **row groups Parquet en parallèle**, effectuer du **filter pushdown** et traiter certaines requêtes en **streaming** sans matérialiser l'ensemble des données en mémoire.
+
+Elle indique également que des fichiers Parquet correctement dimensionnés et partitionnés peuvent améliorer significativement les performances, ce qui rejoint directement notre problématique SIRENE sur la France entière.
+
+Source : Pour la comparaison des hébergeurs
+
+Pour Scaleway, la grille tarifaire actuelle permet notamment de comparer les instances : 
+
+- DEV1-M (3 vCPU / 4 Go) est indiquée autour de 14,74 €/mois, 
+- DEV1-L (4 vCPU / 8 Go) autour de 31,27 €/mois 
+- BASIC3-X4C-8G (4 vCPU / 8 Go) autour de 57,67 €/mois, hors stockage et IPv4 publique.
+
+## Release DuckDB 2.0
+
+DuckDB 2.0, actuellement annoncé en preview, ouvre une évolution importante du moteur vers un fonctionnement client/serveur grâce à Quack et CONNECT. L'amélioration des I/O asynchrones, du pushdown vers les bases distantes et du traitement des données semi-structurées pourrait être particulièrement intéressante pour une future industrialisation de l'Observatoire SIRENE, notamment dans une architecture combinant Parquet, stockage objet et PostgreSQL.
+
+DuckDB 2.0 renforce considérablement le moteur en le faisant évoluer d'un outil analytique embarqué vers une plateforme pouvant fonctionner en client/serveur, tout en améliorant les performances, les données semi-structurées et les I/O, ce qui ouvre des perspectives intéressantes pour l'industrialisation de l'Observatoire SIRENE.
+
+Pour l'Observatoire SIRENE, les nouveautés les plus intéressantes sont DuckDB Server, le remote pushdown vers PostgreSQL/MySQL et l'amélioration des I/O : cela pourrait faciliter une architecture multi-utilisateurs et réduire les transferts de données entre DuckDB et PostgreSQL.
+
+voici l'orchestration avant 
+
+SIRENE
+   ↓
+Python
+   ↓
+DuckDB local
+   ↓
+PostgreSQL
 
 
+et après si on implemente avec DuckDB 2.0, on peut envisager 
+
+             Data Lake S3
+                  │
+               Parquet
+                  │
+                  ▼
+          ┌───────────────┐
+          │ DuckDB Server │
+          └───────┬───────┘
+                  │
+          ┌───────┴────────┐
+          ▼                ▼
+     dbt / Python      PostgreSQL
+
+
+
+     | Nouveauté                     | Résumé                                                               | Intérêt SIRENE |
+| ----------------------------- | -------------------------------------------------------------------- | -------------- |
+| **DuckDB serveur**            | DuckDB peut fonctionner en réseau avec `CONNECT`.                    | ⭐⭐⭐⭐⭐          |
+| **PostgreSQL / MySQL**        | Meilleur échange avec les bases distantes grâce au *pushdown*.       | ⭐⭐⭐⭐⭐          |
+| **VARIANT**                   | Gestion native des données semi-structurées.                         | ⭐⭐⭐            |
+| **Triggers**                  | Ajout des déclencheurs SQL.                                          | ⭐⭐             |
+| **I/O asynchrone**            | Lectures plus efficaces, notamment sur de nombreux fichiers Parquet. | ⭐⭐⭐⭐⭐          |
+| **Performances**              | Améliorations du moteur et de l'optimiseur.                          | ⭐⭐⭐⭐           |
+| **Nouveau stockage**          | Nouveau format de stockage DuckDB.                                   | ⭐⭐⭐            |
+| **Nouveau parser SQL**        | Parser plus moderne et extensible.                                   | ⭐⭐             |
+| **Temps / calendriers**       | Meilleure gestion des dates, fuseaux et calendriers.                 | ⭐⭐             |
+| **Extensions auto-hébergées** | Possibilité d'héberger ses propres extensions.                       | ⭐⭐⭐            |
+
+
+Donc à retenir sur SIRENE : 3 trois évolutions le mode serveur, le pushdown vers PostgreSQL et les I/O asynchrones, pour améliorer l’industrialisation, les performances et le traitement de nombreux fichiers Parquet.
+
+
+## Pandas vs Polars
+
+Pandas → exploration, petits volumes, notebooks et écosystème Python.
+Polars → ETL lourd sur une machine, gros fichiers et traitements parallélisés.
+DuckDB → analyse SQL directe de Parquet et traitements analytiques.
+PostgreSQL → stockage relationnel, contraintes et SCD2.
+
+Sur Sirene , à la vue des problemes rencontrés avec la France entière, la mémoire et les temps d'exécution, Polars aurait été une alternative intéressante à Pandas, surtout pour les transformations importantes avant DuckDB/PostgreSQL.
+Polars constitue une alternative performante à Pandas pour les traitements ETL volumineux : son exécution multithread, son modèle **colonnaire et son mode Lazy** permettent généralement de réduire les temps de traitement et la consommation mémoire. Pour SIRENE, il pourrait constituer une évolution pertinente entre Pandas et DuckDB lorsque les traitements dépassent les capacités d'un DataFrame Pandas classique.
+
+## DuckDB + dbt + Dagster
+
+L'idée principale est de construire une Modern Data Stack locale avec : DuckDB + dbt + Dagster
+
+DuckDB → moteur analytique et transformation des données.
+dbt → transformation SQL, tests, documentation, dépendances et versionnement.
+Dagster → orchestration des traitements, planification, dépendances, monitoring et gestion des partitions.
+
+Il y a neanmoins qlq limites
+- la difficulté de debugger des fichiers DuckDB en production ;
+- l'absence de certaines fonctions de gouvernance/RBAC des plateformes Cloud ; des outils encore moins matures que ceux des bases traditionnelles ;
+- les problèmes de concurrence liés au modèle DuckDB ;
+- la nécessité d'une bonne stratégie de partitionnement.
+
+L'expérience menée sur SIRENE rejoint les conclusions de Georg Heiler sur une Modern Data Stack locale basée sur DuckDB, dbt et Dagster. Cette architecture permettrait de réduire la complexité et les coûts du développement tout en améliorant la reproductibilité, les tests, le versionnement et l'orchestration ; PostgreSQL ou une plateforme Cloud pourrait ensuite être conservé pour la couche de restitution et de production.

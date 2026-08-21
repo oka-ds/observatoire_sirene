@@ -1,0 +1,364 @@
+
+Partie 1 : pourquoi utiliser Docker ?
+
+Introductiion 
+
+Comme abordé dans le brief précédent , Docker permet de faire la reproductibilité des environnements : 
+un projet peut fonctionner sur une machine mais rencontrer des problèmes sur une autre à cause des versions de Python, PostgreSQL, DuckDB, dbt ou des dépendances. 
+Docker permet de regrouper l'application et son environnement dans un conteneur isolé, 
+afin d'obtenir un fonctionnement plus homogène entre **développement, test et production**.
+
+Voici les élement contenu dans dans le Docker et leurs rôles.
+
+| Élément            | Rôle                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| **Image**          | Modèle contenant l'application, les dépendances et l'environnement nécessaires à son exécution.        |
+| **Conteneur**      | Instance en cours d'exécution d'une image, isolée du système hôte.                                     |
+| **Dockerfile**     | Fichier décrivant comment construire une image : base, dépendances, fichiers et commande de démarrage. |
+| **Volume**         | Permet de conserver ou partager des données en dehors du cycle de vie du conteneur.                    |
+| **Docker Compose** | Permet de définir et démarrer plusieurs services ensemble, par exemple PostgreSQL + pipeline dbt.      |
+
+
+                 Docker Compose
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+     PostgreSQL                  Pipeline
+          │                 Python + DuckDB
+          │                         │
+          └────────────┬────────────┘
+                       │
+                      dbt
+
+
+Il faut pas aller faire du Docker immédiatement, mais de vérifier d'abord que le pipeline fonctionne dans un environnement reproductible.
+
+- Le VM ( Virtuel Machine )  emule une machine ( ordinateur complet ) et peut acceuillir un Docker ( 1 ou plusieurs Container ) avec son environnement virtuel ( venv )
+Donc Docker et VM ne sont pas forcément concurrents mais complementaire.  
+Docker fonctionne à l'intérieur d'une machine virtuelle. 
+Docker Desktop va donc utiliser une virtualisation d'environnement pour faire fonctionner les conteneurs.
+
+- L'utilisation de Docker est justifié quand il faut reproduire, isoler et déployer facilement un environnement complexe ; il devient du sur-engineering ( overengineering) si c'est un petit script Python autonome avec peu de dépendances et sans besoin de déploiement reproductible qu'on veut dockeriser.
+
+## Conclusion : Docker résout donc le fameux « ça marche sur ma machine » en **encapsulant** l’application, ses dépendances et sa configuration dans un environnement reproductible et isolé, afin qu’elle fonctionne de la même manière sur les différents environnements locaux (développement, test, production).
+
+
+Partie 2 : comment utiliser Docker ? (point vocabulaire)
+
+Tout d'abord on doit voir Docker comme une chaîne logique en place de le percevoir comme des commandes à lister:
+
+Dockerfile → Image → Conteneur → Port / Volume → Compose → Registre
+
+dont voici une vue d'ensemble 
+
+                 DOCKERFILE
+                     │
+                     │ docker build
+                     ▼
+                  ┌───────┐
+                  │ IMAGE │
+                  └───┬───┘
+                      │
+                      │ docker run
+                      ▼
+                ┌────────────┐
+                │ CONTENEUR  │
+                │            │
+                │ Python     │
+                │ Application│
+                └─────┬──────┘
+                      │
+             ┌────────┴────────┐
+             │                 │
+          PORT 8080          VOLUME
+             │                 │
+             ▼                 ▼
+          Navigateur       Données
+
+
+          et si plusieurs containeurs dans le Docker alors 
+
+                           DOCKER COMPOSE
+                       │
+          ┌────────────┴────────────┐
+          ▼                         ▼
+   ┌──────────────┐          ┌──────────────┐
+   │  Application │          │  PostgreSQL  │
+   │   Python     │◄────────►│   Database   │
+   └──────────────┘          └──────┬───────┘
+                                    │
+                                  VOLUME
+                                    │
+                                    ▼
+                                Données
+
+Les définitions ci-dessous suivent principalement la terminologie officielle de Docker Docs.
+accessible ici https://docs.docker.com/get-started/docker-overview/?
+
+1. Une image Docker
+Une image est un paquet immuable qui contient les fichiers, bibliothèques, dépendances et configurations nécessaires pour exécuter une application. C'est le modèle à partir duquel on crée un conteneur.
+
+Une image est comme une recette / modèle
+Un Conteneur est une instance créée à partir du modèle
+
+Un exemple serait de creer l'image de l'application Sirene ( Docker pull ) et à partir de cette image creer le container ( Docker run )
+source accessible https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/?
+
+2. Un conteneur
+Un conteneur est une instance exécutable d'une image. Il constitue un environnement isolé dans lequel le processus de l'application s'exécute https://docs.docker.com/get-started/docker-overview/?
+
+Ex : docker run sirene --version
+
+NB : Un conteneur n'est pas une machine virtuelle complète.
+Virtual M                         Docker container
+─────────────              ─────────────
+OS complet                 Application
+Kernel                     + dépendances
+Applications               + environnement
+
+3. Le Dockerfile
+
+Le Dockerfile est un fichier texte qui décrit comment construire une image Docker. Chaque instruction indique une étape de construction.
+
+Exemple pour une application Python :   
+FROM python:3.12
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .
+CMD ["python", "main.py"]
+
+explication 
+FROM       → pars d'une image Python
+WORKDIR    → travaille dans /app
+COPY       → copie requirements.txt
+RUN        → installe les dépendances
+COPY       → copie mon application
+CMD        → lance l'application
+
+et lancer docker build -t mon-app .
+
+4. Les couches et le cache
+C'est une notion très importante pour comprendre pourquoi Docker peut reconstruire rapidement une image.
+Chaque instruction importante du Dockerfile contribue à construire des couches (layers).
+https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/?
+
+Exemple :  
+Dockefile 
+Couche 1 : Python       │  FROM
+     Couche 2 : requirements   |
+          Couche 2 : requirements │  COPY
+               Couche 3 : dépendances  │  RUN pip install
+                    Couche 4 : code         │  COPY
+
+5. Un registre : Docker Hub
+
+Un registre (registry) est un service qui permet de stocker, distribuer et partager des images Docker.
+Docker Hub est le registre public par défaut utilisé par Docker.
+https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-registry/?
+
+6. Un volume
+
+Un volume permet de conserver des données indépendamment du cycle de vie du conteneur.
+C'est essentiel pour une base PostgreSQL.
+sans volume les données d'un containeur sont perdues a sa suppresion 
+
+7. Un port
+
+Le port permet de rendre accessible depuis l'extérieur du conteneur un service qui écoute sur un port à l'intérieur du conteneur comme dans les bases de données.
+
+Imaginons une application Web qui écoute sur :
+CONTENEUR           localhost:5000
+Depuis le PC localhost:8080 ────────────► port 5000 
+la commande est  ────────────► docker run -p 8080:5000 mon-app
+
+8. Docker Compose
+
+Particulièrement utile pour le Data Engineer.
+
+Docker Compose permet de définir plusieurs services dans un fichier YAML et de les gérer ensemble
+https://docs.docker.com/compose/?
+
+Si on reprends nos standards
+Python
+PostgreSQL
+En place de lancer plusieurs commandes Docker séparément, 
+Docker Compose propose de définir plusieurs services dans un fichier YAML ( rappel dbt )
+et de les gérer ensemble
+
+cela donne 
+services:
+
+  app:
+    build: .
+    ports:
+      - "8080:5000" ( Communication PC vers le port d'ecoute docker )
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: exemple
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+
+     Commande  :    docker compose up
+     Docker Compose démarre les services définis dans le fichier
+
+     Pour arreter : docker compose down
+
+En resumé 
+
+| Notion             | À retenir                                                           |
+| ------------------ | ------------------------------------------------------------------- |
+| **Image**          | Modèle immuable permettant de créer un conteneur                    |
+| **Conteneur**      | Instance en fonctionnement d'une image                              |
+| **Dockerfile**     | Fichier qui décrit comment construire une image                     |
+| **Couche**         | Une partie immuable de l'image construite à partir des instructions |
+| **Cache**          | Réutilisation des couches déjà construites pour accélérer le build  |
+| **Registre**       | Stockage et distribution des images                                 |
+| **Docker Hub**     | Registre public de référence de l'écosystème Docker                 |
+| **Volume**         | Stockage persistant indépendant du conteneur                        |
+| **Port**           | Moyen de publier un service du conteneur vers l'extérieur           |
+| **Docker Compose** | Définition et gestion de plusieurs conteneurs/services ensemble     |
+
+## Partie 3 : première manipulation
+
+Installez Docker, puis lancez une image existante (récupérée depuis un registre, par exemple Docker Hub et par exemple une image hello-world). Observez et décrivez l'opération avec le vocabulaire de la partie 2 : attention à ne pas rater une étape.
+
+docker pull hello-world === ➡️ Récupère une image depuis Docker Hub.
+docker images === ➡️ Affiche les images présentes sur ta machine.
+docker run hello-world === ➡️ Crée un conteneur à partir de l'image et l'exécute.
+docker ps === ➡️ Affiche également les conteneurs arrêtés.
+
+docker ps -a === ➡️ l'image hello-world existe toujours, alors que le conteneur créé par docker run est probablement déjà Exited (0).
+
+Important  :  il faut maitriser la distinction image ≠ conteneur avant de passer à Dockerfile, volumes et Docker Compose.
+
+J’ai d’abord récupéré l’image « hello-world » depuis un registre, Docker Hub, avec la commande « docker pull hello-world ». 
+L’image a alors été téléchargée et stockée localement. 
+
+Ensuite, avec « docker run hello-world », Docker a créé un conteneur à partir de cette image et l’a lancé. 
+
+Le conteneur a exécuté le programme qui a affiché « Hello from Docker! », puis s’est arrêté normalement avec le statut « Exited (0) ». 
+![alt text](image-1.png)
+
+L’image et le conteneur sont donc deux éléments différents : 
+l’image est le modèle, tandis que le conteneur est une instance de cette image. 
+
+Dans cette manipulation, je n’ai pas utilisé de Dockerfile : il aurait servi à construire ma propre image. 
+
+Je n’ai pas non plus utilisé de volume, qui sert à conserver des données indépendamment du conteneur, ni de port, qui permet d’exposer un service du conteneur vers l’extérieur. 
+Enfin, je n’ai pas encore utilisé « docker compose », qui permet de définir et de gérer plusieurs conteneurs et leurs configurations ensemble. 
+
+**L’opération réalisée est donc : Docker Hub (registre) → téléchargement de l’image → création et lancement d’un conteneur → affichage du message → arrêt du conteneur.**
+
+## Partie 4 : retour à l'observatoire
+
+En quelques lignes et avec un schéma clair, expliquez comment vous vous y prendriez si vous deviez conteneuriser votre observatoire :
+
+quelle serait l'image du pipeline ?
+quels services mettriez-vous dans un docker compose ?
+où placeriez-vous un volume pour ne pas perdre les données ?
+
+Quelle serait l'image du pipeline ?
+
+Pour conteneuriser Observatoire Sirene, il faut d'abord distinguer l'image du pipeline de l'image PostgreSQL.
+l'idée serait de transformer le pipeline Python/SQL/dbt en une image Docker.
+
+
+
+Mon image pourrait s'appeler par exemple : **observatoire-sirene-pipeline*
+
+observatoire-sirene-pipeline
+│
+├── Python
+├── tes scripts Python
+│   ├── collecte.py
+│   ├── nettoyage.py
+│   ├── load.py
+│   └── run_entrepot.py
+│
+├── dépendances Python
+│   ├── pandas
+│   ├── SQLAlchemy
+│   ├── psycopg2
+│   └── requests
+│
+├── SQL / dbt
+│
+└── configuration nécessaire au pipeline
+
+Observatoire Sirene utilise une base PostgreSQL. Il serait donc préférable de ne pas mettre PostgreSQL dans la même image que le pipeline.
+
+             Docker Compose
+                  │
+       ┌──────────┴──────────┐
+       ▼                     ▼
+┌─────────────────┐   ┌─────────────────┐
+│ pipeline        │   │ PostgreSQL      │
+│                 │   │                 │
+│ Python          │   │ Base Sirene     │
+│ dbt             │──▶│ observatoire    │
+│ SQL             │   │                 │
+└─────────────────┘   └────────┬────────┘
+                               │
+                               ▼
+                           VOLUME
+                         données DB
+
+
+1. image :
+   observatoire-sirene-pipeline
+
+2. une image officielle :
+   postgres
+
+Et le composant Docker Compose permettra de faire fonctionner les deux ensemble. ( orchestration )
+
+
+Pour Observatoire Sirene, je mettrais au minimum 2 services dans docker compose dans Yaml
+
+services:
+
+  pipeline:
+    # Image contenant Python + ton code + dépendances
+    # collecte, nettoyage, chargement, dbt...
+    
+  postgres:
+    # Base de données PostgreSQL
+    # Stockage des données de l'Observatoire Sirene
+
+pipeline + postgres sont les deux services essentiels.
+Le volume est attaché à PostgreSQL, et le réseau Docker Compose permet au pipeline de communiquer avec PostgreSQL sans utiliser localhost.
+
+
+Pour l’Observatoire Sirene, je placerais le volume sur le service PostgreSQL, car c’est lui qui contient les données que l’on veut conserver.
+
+Docker Compose
+│
+├── pipeline
+│   └── traitement des données
+│
+└── postgres
+    ├── base Observatoire Sirene
+    └── volume
+         └── données persistantes
+
+Dans compose.yaml, cela donnerait
+
+services:
+  postgres:
+    image: postgres:17
+    volumes:
+      - sirene_data:/var/lib/postgresql/data
+
+  pipeline:
+    build: .
+    depends_on:
+      - postgres
+
+volumes:
+  sirene_data:
